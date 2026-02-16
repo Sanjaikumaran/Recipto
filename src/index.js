@@ -4,6 +4,8 @@ import { connectToReplicaSet } from "./dbModule.js";
 
 const csvData = readCsvData();
 
+console.log("[Voucher] Processing vouchers");
+
 const filteredVoucherStores = csvData.map((voucher) => {
   return voucher.name
     ?.replace("Instant Vouchers", "")
@@ -23,7 +25,9 @@ const getSubString = (str1, str2) => {
 
   return subString?.length ? subString : undefined;
 };
+console.log("[Voucher] Vouchers processed successfully");
 
+console.log("[Mall] Processing malls and vouchers");
 const filteredData = jsonData.map((mall) => {
   const shops = mall.directory;
 
@@ -45,13 +49,12 @@ const filteredData = jsonData.map((mall) => {
   return mall;
 });
 
+console.log("[Mall] Malls and vouchers processed successfully");
+
+console.log("[Mall] Inserting malls and vouchers into database");
+
 async function getDbConnection() {
-  const dbConnection = await connectToReplicaSet();
-  if (dbConnection.error) {
-    console.error("Failed to connect to MongoDB");
-    return;
-  }
-  return dbConnection;
+  return await connectToReplicaSet();
 }
 
 async function main() {
@@ -60,6 +63,11 @@ async function main() {
     "ShopsWithVouchers",
     filteredData,
   );
+  if (result.flag) {
+    console.log("[Mall] Malls and vouchers inserted successfully");
+  } else {
+    console.log("[Mall] Malls and vouchers insertion failed");
+  }
 }
 
 main();

@@ -4,6 +4,7 @@ import XLSX from "xlsx";
 const filePath = "./src/assets/Offlinedump-new(Sheet1).csv";
 const readCsvData = () => {
   try {
+    console.log("[CSV] Reading file...");
     // Read the file (works for both .csv and .xlsx)
     const workbook = XLSX.readFile(filePath);
 
@@ -18,9 +19,10 @@ const readCsvData = () => {
 
     // Log the results
     //console.log(jsonData);
+    console.log("[CSV] File read successfully");
     return jsonData;
   } catch (error) {
-    console.log("Error reading file:", error);
+    console.log("[CSV] Error reading file:", error);
   }
 };
 
