@@ -1,0 +1,23 @@
+{
+  "name": "my-ts-project",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A sample TypeScript project",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "typescript",
+    "node"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "node": "^25.6.1",
+    "xlsx": "^0.18.5"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.0"
+  }
+}
